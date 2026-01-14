@@ -15,3 +15,9 @@ after_success:
   - docker build -t ahmedramdn/multi-server ./server
   - docker build -t ahmedramdn/multi-worker ./worker
   # Log in to the docker CLI
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin
+  # Take those images and push them to docker hub
+  - docker push ahmedramdn/multi-client
+  - docker push ahmedramdn/multi-nginx
+  - docker push ahmedramdn/multi-server
+  - docker push ahmedramdn/multi-worker
